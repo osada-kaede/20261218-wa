@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ポケモンガチャ＆ボックス</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>ポケモンガチャ＆手持ちメーカー</h1>
+      <div class="status-bar">
+        <span>所持ポイント: <strong id="points-display">0</strong> pt</span>
+        <span>図鑑: <strong id="dex-count">0</strong> / 1025</span>
+      </div>
+    </header>
+
+    <!-- ガチャ操作パネル -->
+    <section class="panel">
+      <h2>ガチャを引く</h2>
+      <div class="gacha-buttons">
+        <button id="pull-1-btn">1回引く (無料)</button>
+        <button id="pull-6-btn">6連ガチャ (無料)</button>
+        <button id="pull-sr-btn" class="special-btn">SR以上確定 (200pt)</button>
+      </div>
+      <div class="target-gacha">
+        <input type="number" id="target-id-input" min="1" max="1025" placeholder="図鑑番号 (1〜1025)">
+        <button id="pull-target-btn" class="special-btn">推しポケ指名 (500pt)</button>
+      </div>
+      <p id="status-message" class="status-message"></p>
+    </section>
+
+    <!-- ガチャ結果エリア -->
+    <section id="result-section" class="panel hidden">
+      <h2>ガチャ結果</h2>
+      <div id="result-list" class="card-grid"></div>
+    </section>
+
+    <!-- 手持ち＆ボックスエリア -->
+    <section class="panel">
+      <div class="box-header">
+        <h2>ボックス（獲得済みポケモン）</h2>
+        <select id="sort-select">
+          <option value="id">図鑑番号順</option>
+          <option value="level">レベル順</option>
+          <option value="cp">強さ(CP)順</option>
+        </select>
+      </div>
+      <div id="box-list" class="card-grid"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+#app {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.status-bar {
+  display: flex;
+  gap: 16px;
+  background: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.gacha-buttons,
+.target-gacha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  background: #3b82f6;
+  color: #fff;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.special-btn {
+  background: #f59e0b;
+}
+
+.sell-btn {
+  background: #ef4444;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.candy-btn {
+  background: #10b981;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+input[type="number"],
+select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.status-message {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  background: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card img {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+}
+
+.card .name {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+/* レアリティごとの枠線とバッジ */
+.rarity-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.shiny-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.8rem;
+}
+
+.rarity-N { border-color: #94a3b8; }
+.rarity-N .rarity-badge { background: #64748b; }
+
+.rarity-R { border-color: #3b82f6; }
+.rarity-R .rarity-badge { background: #2563eb; }
+
+.rarity-SR {
+  border-color: #eab308;
+  background: linear-gradient(145deg, #fff, #fef9c3);
+}
+.rarity-SR .rarity-badge { background: #ca8a04; }
+
+.rarity-SSR {
+  border-color: #ec4899;
+  background: linear-gradient(145deg, #fdf2f8, #e0e7ff, #fef9c3);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.35);
+}
+.rarity-SSR .rarity-badge {
+  background: linear-gradient(90deg, #ec4899, #8b5cf6);
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.card-actions.row {
+  flex-direction: row;
+  justify-content: center;
+}

@@ -1,0 +1,21 @@
+* {
+  box-sizing: border-box;
+}
+#pokemon-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+#pokemon-list li {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+#pokemon-list img {
+  width: 96px;
+  height: 96px;
+}
